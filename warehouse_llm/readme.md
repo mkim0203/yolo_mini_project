@@ -1,4 +1,4 @@
-### 4.3 Warehouse LLM
+### Warehouse LLM
 
 **OpenAI API 기반의 자연어 질의응답 및 데이터 처리 서비스입니다.**
 
@@ -69,4 +69,3 @@ LLM은 조회 결과를 바탕으로 사용자가 이해하기 쉬운 자연어 
 ```bash
 uvicorn main:app --host 0.0.0.0 --port 28000
 ```
-

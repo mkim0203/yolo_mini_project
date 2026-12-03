@@ -25,10 +25,16 @@ PostgreSQL과 연동하여 창고 및 상품 데이터를 관리하고, 프로�
 uvicorn main:app --host 0.0.0.0 --port 8000
 ```
 
+## ORM 기준 테이블 생성
+```bash
+python test.py
+```
 
 ## 로컬 테스트시 .env 생성후 테스트 진행
+```
 DB_HOST=localhost
 DB_PORT=5432
 DB_DATABASE=
 DB_USER=
 DB_PW=
+```

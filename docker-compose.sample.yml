@@ -1,5 +1,6 @@
 # docker compose up -d --build
 # 실제 사용 시에는 {{}} 안의 내용을 적절한 값으로 바꾸어 사용하세요.
+# llm 서비스에서 사용하는 DB id는 select 권한만 있는 별도 id를 사용하세요.
 services:
   postgres:
     image: pgvector/pgvector:pg16

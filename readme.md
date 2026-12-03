@@ -20,6 +20,8 @@ AI 이미지 분류 기술과 LLM을 활용한 식품 보관 창고 관리 Mini 
 - LLM 기반 자연어 질의응답
 - Python Scheduler를 이용한 예약 작업 처리
 
+![화면](docs/images/view-all.gif)
+
 ## 2. 시스템 구성
 
 ### 전체 아키텍처
@@ -153,6 +155,8 @@ docker compose up -d --build
 ```
 
 > 주의: `docker-compose.sample.yml`의 `{{...}}` 항목은 실제 환경에 맞는 값으로 변경해야 합니다. 
+
+![docker](docs/images/project-docker.png)
 
 ## 6. 데이터베이스
 

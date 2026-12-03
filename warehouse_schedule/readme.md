@@ -1,3 +1,24 @@
+### Warehouse 스케줄러
+
+내부에 필요한 스케줄링 처리 진행
+
+**주요 기능**
+- 등록된 스케줄러 기준으로 수행
+
+**서비스 연동**
+- Warehouse AI
+- Warehouse API
+
+**기술 스택**
+- Python
+- apscheduler
+
+**실행**
+```bash
+python main.py
+```
+
+
 # 스케줄링 처리
 
 * 적재요청이 들어온 내용 조회하여 분류 작업 api에 요청

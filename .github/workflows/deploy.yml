@@ -1,0 +1,32 @@
+# 로컬 데스크톱 배포용
+name: Deploy Warehouse
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  deploy:
+    runs-on: [self-hosted, windows]
+
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+
+      - name: Check Docker
+        shell: powershell
+        run: |
+          docker version
+          docker compose version
+
+      - name: Deploy
+        shell: powershell
+        run: |
+          docker compose `
+            -f D:\warehouse\deploy\docker-compose.yml `
+            config
+
+          docker compose `
+            -f D:\warehouse\deploy\docker-compose.yml `
+            up -d --build

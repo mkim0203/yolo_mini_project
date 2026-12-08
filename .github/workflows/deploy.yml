@@ -1,4 +1,4 @@
-# 로컬 데스크톱 배포용
+# 로컬 데스크톱 배포용. self-hosted 전용
 name: Deploy Warehouse
 
 on:

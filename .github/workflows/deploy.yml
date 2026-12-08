@@ -24,9 +24,9 @@ jobs:
         shell: powershell
         run: |
           docker compose `
-            -f D:\warehouse\deploy\docker-compose.yml `
+            -f D:\warehouse\deploy\docker-compose-github-action.yml `
             config
 
           docker compose `
-            -f D:\warehouse\deploy\docker-compose.yml `
+            -f D:\warehouse\deploy\docker-compose-github-action.yml `
             up -d --build

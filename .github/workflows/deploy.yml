@@ -27,6 +27,6 @@ jobs:
             -f D:\warehouse\deploy\docker-compose-github-action.yml `
             config
 
-          docker compose -p warehouse-service`
+          docker compose -p warehouse-service `
             -f D:\warehouse\deploy\docker-compose-github-action.yml `
             up -d --build

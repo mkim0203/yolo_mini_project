@@ -131,11 +131,24 @@ Python 기반 스케줄러를 별도 서비스로 구성하여 예약 작업을 
 
 - 상품 적재 요청된 항목을 AI 분류 및 분류 결과에 따라 자동 적재 요청
 
-## 5. Docker 실행 환경
+## 5. 데이터베이스
+
+PostgreSQL을 사용하여 창고 및 상품 정보를 관리합니다.
+
+주요 관리 대상:
+
+- 창고 정보
+- 창고 적재 공간
+- 적재 요청 정보
+- 반출 요청 정보
+- 적재 및 반출 이력
+
+
+## 6. Docker 실행 환경
 
 프로젝트는 Docker Compose를 이용하여 서비스를 구성할 수 있도록 작성했습니다.
 
-### 실행 준비
+### github clone 후 로컬 배포
 
 1. GitHub 저장소 Clone
 
@@ -148,7 +161,13 @@ cd yolo_mini_project
 
 3. 데이터베이스 및 각 서비스에 필요한 환경변수를 설정합니다.
 
-4. Docker Compose 실행
+4. 학습된 keras 복사 /warehouse_ai/models
+
+5. Docker Compose 실행
+
+6. DB 작업
+- DB에서 사용되는 프로지서, 함수, 기본값 생성 진행 /DB_script 참고
+- DB 계정 추가 read_llm. 용도 llm에서 데이터 조회시 사용하는 계정 select 권한만 부여
 
 ```bash
 docker compose up -d --build
@@ -158,17 +177,27 @@ docker compose up -d --build
 
 ![docker](docs/images/project-docker.png)
 
-## 6. 데이터베이스
+※ 테스트에 사용한 설정 및 학습된 model
+- https://drive.google.com/file/d/1Sls1FVA-wMwVUWHnDoG15ltLMmJqv89D/view?usp=sharing 
+- docker-compose.yml : 로컬테스트에 사용한 docker 컴포저 정보
+- /models/vgg16_food_classifier.keras : food, non_food 구분 
+- /models/vgg16_item_classifier.keras : 음식 종류 구분 
 
-PostgreSQL을 사용하여 창고 및 상품 정보를 관리합니다.
+7. 화면 접근
+웹
+- https://mkim0203.github.io/yolo_mini_project
+- 로컬 pc ip기준으로 api 호출 진행중. dns 추가하여 개선 예정.
 
-주요 관리 대상:
+Python 내장 서버 실행 
+- 간이 서버 실행
+```
+# 1. HTML 파일이 있는 폴더로 이동
+cd view
 
-- 창고 정보
-- 창고 적재 공간
-- 적재 요청 정보
-- 반출 요청 정보
-- 적재 및 반출 이력
+# 2. 5500번 포트로 간이 웹 서버 실행
+python -m http.server 5500
+```
+- 브라우저에서 접근 localhost:5500
 
 ## 7. 향후 개선 사항
 
@@ -177,5 +206,7 @@ PostgreSQL을 사용하여 창고 및 상품 정보를 관리합니다.
 - LLM Tool Calling 기반 업무 자동화 확대
 - 사용자 권한 및 승인 기능
 - 스케줄 작업 관리 및 실행 이력 개선
+
+- 배포진행시 추가 설정 없이 자동화 개선
 
 
